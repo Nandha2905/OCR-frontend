@@ -1,0 +1,56 @@
+// This file should be added to your Spring Boot backend project
+// Path: src/main/java/com/jsonExtractionSystem/JsonExtractionSystem/config/CorsConfig.java
+
+package com.jsonExtractionSystem.JsonExtractionSystem.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+/**
+ * CORS Configuration for allowing requests from React frontend
+ * Enable cross-origin requests from the frontend application
+ */
+@Configuration
+public class CorsConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**")
+                // DEVELOPMENT: Allow requests from localhost:5173 (Vite default)
+                // PRODUCTION: Replace with your frontend domain
+                .allowedOrigins(
+                        "http://localhost:5173",      // Vite dev server
+                        "http://localhost:3000",      // React CRA fallback
+                        "http://127.0.0.1:5173",
+                        "http://127.0.0.1:3000"
+                )
+                
+                // Allow all HTTP methods used by the frontend
+                .allowedMethods(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "DELETE",
+                        "OPTIONS",
+                        "PATCH"
+                )
+                
+                // Allow all headers from the frontend
+                .allowedHeaders("*")
+                
+                // Allow credentials (cookies, JWT tokens, etc.)
+                .allowCredentials(true)
+                
+                // Cache preflight requests for 3600 seconds (1 hour)
+                .maxAge(3600);
+
+        // Optional: Add additional endpoints or configurations as needed
+        
+        // Example for public endpoints without credentials:
+        registry.addMapping("/api/invoice/health")
+                .allowedOrigins("*")
+                .allowedMethods("GET")
+                .maxAge(3600);
+    }
+}
